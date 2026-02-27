@@ -1,18 +1,29 @@
 using UnityEngine;
 
+// MoveLeft now listens for a GameOver event to stop Update polling.
 public class MoveLeft : MonoBehaviour
 {
     public float speed = 10f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
+        PlayerController.OnGameOver += HandleGameOver;
+    }
 
+    void OnDisable()
+    {
+        PlayerController.OnGameOver -= HandleGameOver;
+    }
+
+    private void HandleGameOver()
+    {
+        enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.Translate(Vector3.left * Time.deltaTime);
+        
+        transform.Translate(speed * Time.deltaTime * Vector3.left);
     }
 }
